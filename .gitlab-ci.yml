@@ -1,0 +1,22 @@
+stages:
+  - build
+  - test
+
+build_app:
+  stage: build
+  script:
+    - cd app
+    - ./mvnw clean package -DskipTests
+  artifacts:
+    paths:
+      - app/target/*.jar
+
+test_app:
+  stage: test
+  script:
+    - cd app
+    - ./mvnw test
+
+# TODO: Add Docker build & push stage
+# TODO: Add Terraform plan/apply stage for Staging
+# TODO: Add security scans (Trivy/Hadolint)
